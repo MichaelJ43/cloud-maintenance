@@ -1,0 +1,22 @@
+schema_version: 1
+
+project:
+  name: example-service
+  owner: platform-team
+  cost_center: cc-example
+
+git:
+  repo: MichaelJ43/example-service
+  managed_by: terraform
+
+environments:
+  - name: prod
+    aws_account_id: "111111111111"
+    region: us-east-1
+  - name: preview
+    aws_account_id: "111111111111"
+    region: us-east-1
+    preview: true
+
+extra_tags:
+  Compliance: internal

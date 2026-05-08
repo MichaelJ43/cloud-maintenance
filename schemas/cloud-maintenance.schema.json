@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MichaelJ43/cloud-maintenance/schemas/cloud-maintenance.schema.json",
+  "title": ".cloud-maintenance.yaml",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "project", "git", "environments"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "project": {
+      "type": "object",
+      "required": ["name", "owner"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "cost_center": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "git": {
+      "type": "object",
+      "required": ["repo"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
+        "managed_by": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "aws_account_id", "region"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "aws_account_id": { "type": "string", "pattern": "^[0-9]{12}$" },
+          "region": { "type": "string", "minLength": 1 },
+          "preview": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "extra_tags": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

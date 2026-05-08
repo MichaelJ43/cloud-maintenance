@@ -1,0 +1,17 @@
+/bin/
+/dist/
+*.zip
+.terraform/
+*.tfstate
+*.tfstate.*
+# Commit terraform/.terraform.lock.hcl for reproducible provider versions.
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.idea/
+.vscode/
+*.swp
+.DS_Store

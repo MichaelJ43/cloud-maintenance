@@ -1,0 +1,63 @@
+notifications:
+  sns_topic_arn: ""
+  override_email: ""
+  backoff:
+    base_delay: 1h
+    max_delay: 168h
+    exponent_cap: 8
+  digest_max_items: 50
+
+enforcer:
+  rules_enabled:
+    - logs.retention
+    - tags.required
+    - sg.ingress
+    - iam.policies
+    - preview.stale
+  required_tags:
+    always:
+      - Project
+      - Environment
+      - Owner
+      - ManagedBy
+    when:
+      - if:
+          Preview: "true"
+        require:
+          - GitLink
+  log_retention_buckets:
+    - max_bytes: 104857600
+      days: 90
+    - max_bytes: 1073741824
+      days: 30
+    - max_bytes: 10737418240
+      days: 14
+    - max_bytes: -1
+      days: 7
+  sg_deny_ingress:
+    - cidr: "0.0.0.0/0"
+      ports:
+        - 22
+        - 3389
+    - cidr: "0.0.0.0/0"
+      protocol: "-1"
+  iam_deny:
+    inline_policies: true
+    wildcard_actions: true
+    allowlist_roles: []
+  preview:
+    github_secret_arn: ""
+    closed_grace_hours: 24
+
+account_checker:
+  rules_enabled:
+    - account.password_policy
+    - account.s3_public_access_block
+    - account.cloudtrail_enabled
+    - account.guardduty_enabled
+  password_policy:
+    minimum_password_length: 14
+    require_symbols: true
+    require_numbers: true
+    require_uppercase: true
+    require_lowercase: true

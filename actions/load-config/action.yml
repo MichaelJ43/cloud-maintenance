@@ -1,0 +1,43 @@
+name: Load .cloud-maintenance.yaml
+description: Parses repo-local standardized config for Terraform/GitHub Actions pipelines.
+
+inputs:
+  path:
+    description: Relative path from repo root to the YAML file.
+    required: false
+    default: .cloud-maintenance.yaml
+  environment:
+    description: Environment name from the YAML environments list.
+    required: true
+  pr_number:
+    description: Optional PR number used when Environment.preview is true.
+    required: false
+    default: ""
+
+outputs:
+  project:
+    description: Project tag value.
+    value: ${{ steps.load.outputs.project }}
+  owner:
+    description: Owner tag value.
+    value: ${{ steps.load.outputs.owner }}
+  environment:
+    description: Selected environment name.
+    value: ${{ steps.load.outputs.environment }}
+  git_link:
+    description: Computed GitLink tag helper value for preview/non-preview environments.
+    value: ${{ steps.load.outputs.git_link }}
+  tags_json:
+    description: JSON object of computed tags (subset suitable for AWS default_tags).
+    value: ${{ steps.load.outputs.tags_json }}
+
+runs:
+  using: composite
+  steps:
+    - id: load
+      shell: bash
+      env:
+        CM_CONFIG_PATH: ${{ github.workspace }}/${{ inputs.path }}
+        CM_ENVIRONMENT: ${{ inputs.environment }}
+        CM_PR_NUMBER: ${{ inputs.pr_number }}
+      run: ruby "${{ github.action_path }}/parse.rb"
